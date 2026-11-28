@@ -33,6 +33,21 @@ h2{font:600 1.7rem/1.2 var(--serif);margin:0 0 6px}
 .p-meta{color:var(--muted);font-size:.9rem}
 .p-sum{margin:6px 0 10px;max-width:42em}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.filters button{font:inherit;font-size:.92rem;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer}.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ph{width:132px;height:132px;border-radius:50%;overflow:hidden;margin:0 0 18px;border:3px solid var(--accent);background:var(--chip);display:flex;align-items:center;justify-content:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .mono{font:600 2.6rem var(--serif);color:var(--accent)}
+.projects button{position:relative}.projects button.has-th{padding-right:190px}
+.thumb{position:absolute;right:8px;top:22px;width:166px;height:104px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:6px}
+.gal button{all:unset;cursor:zoom-in;display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
+.gal button:focus-visible{outline:3px solid var(--accent)}
+.gal img{width:100%;height:130px;object-fit:cover;object-position:top;display:block}
+.gal span{display:block;padding:6px 8px;font-size:.82rem;line-height:1.35;color:var(--muted)}
+#lb{width:min(1100px,calc(100% - 20px));max-height:94vh;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#lb::backdrop{background:rgba(5,15,20,.8)}
+#lb img{width:100%;max-height:78vh;object-fit:contain;display:block;background:var(--paper);border-radius:6px}
+#lb p{margin:10px 0 0;color:var(--muted)}
+@media(max-width:700px){.projects button.has-th{padding-right:8px}.thumb{position:static;width:100%;height:150px;margin-top:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--chip);border-radius:4px;padding:2px 9px;font-size:.88rem}
 .more{color:var(--accent);font-weight:600;font-size:.92rem;margin-top:10px;display:inline-block}
@@ -59,6 +74,7 @@ dialog[open]{animation:in .18s ease-out}
 </head>
 <body>
 <header class="hero"><div class="wrap">
+<div class="ph" id="ph"><img src="photo.jpg" alt="Photo de Yannick Boswell SIMO PELE" onerror="this.parentNode.innerHTML='<span class=\'mono\' aria-hidden=\'true\'>YS</span>'"></div>
 <h1>Yannick Boswell SIMO PELE</h1>
 <p class="lead">Étudiant ingénieur en cybersécurité : je détecte les attaques, j’automatise la réponse et je documente ce que je construis.</p>
 <p class="sub">Laval, France · ESIEA (cycle ingénieur, 4e année) · ESMT Dakar (Licence en Administration et Sécurité des Réseaux)</p>
@@ -86,9 +102,10 @@ dialog[open]{animation:in .18s ease-out}
 <h2>Compétences</h2>
 <dl class="skills">
 <dt>SOC et blue team</dt><dd>Wazuh (SIEM/XDR, FIM), règles de détection personnalisées, MISP, IDS/IPS, réponse à incident, automatisation par API et SSH, WAF (Coraza, règles OWASP)</dd>
-<dt>Audit, gouvernance et pentest</dt><dd>ISO 27001, EBIOS RM, rédaction de PSSI, Nmap, Burp Suite, Metasploit, Gobuster, ffuf, WPScan, Netdiscover, Wireshark, LinPEAS, injections SQL, XSS, manipulation de sessions et de cookies</dd>
+<dt>Audit, gouvernance et pentest</dt><dd>ISO 27001, EBIOS RM, rédaction de PSSI, Nmap, Burp Suite, Metasploit, Gobuster, ffuf, WPScan, Netdiscover, Wireshark, LinPEAS, injections SQL, XSS, manipulation de sessions et de cookies, forensic Android (apktool, openssl)</dd>
+<dt>Cryptographie</dt><dd>OpenSSL, PKI (certificats X.509, autorités racine et intermédiaires), TLS, AES, analyse de certificats</dd>
 <dt>Systèmes et réseaux</dt><dd>Windows Server 2025 (AD DS, GPO, DNS, DHCP, NPS), VPN (SSTP, PPTP), Linux, Samba, NFS, VMware, VirtualBox, Docker, Traefik, HAProxy, Keepalived, réplication MySQL, Cisco, FortiGate, OPNsense, VLAN, NAT, OSPF, STP</dd>
-<dt>Développement et automatisation</dt><dd>Bash, Python, n8n, PHP, MySQL, HTML, CSS, JavaScript, supervision avec Zabbix et Grafana</dd>
+<dt>Développement et automatisation</dt><dd>Bash, Python, C (processus), n8n, PHP, MySQL, HTML, CSS, JavaScript, supervision avec Zabbix et Grafana</dd>
 </dl>
 </section>
 
@@ -118,8 +135,16 @@ dialog[open]{animation:in .18s ease-out}
 <p>Me contacter : <a href="mailto:yannickboswell.simopele@et.esiea.fr">yannickboswell.simopele@et.esiea.fr</a> · <a href="https://linkedin.com/in/simoboswell/">LinkedIn</a></p>
 </div></footer>
 
+<dialog id="lb"><button class="x" id="lbx" type="button" aria-label="Fermer">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
 <dialog id="dlg" aria-labelledby="d-title"><div class="d-in" id="d-in"></div></dialog>
 
+<script>
+/* Statistiques de visite anonymes (GoatCounter, sans cookies). Pour les activer, écrivez votre code entre les guillemets : par exemple "yannick" si votre tableau de bord est yannick.goatcounter.com */
+const GC_CODE="";
+if(GC_CODE){const g=document.createElement("script");g.async=true;g.src="//gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count";document.head.appendChild(g);
+const n=document.createElement("p");n.textContent="Ce site mesure son audience de façon anonyme (GoatCounter), sans cookies ni données personnelles.";document.querySelector("footer .wrap").appendChild(n);}
+const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true});}catch(e){}};
+</script>
 <script>
 const P=[
 {id:"ransomware",title:"Détection et réponse automatisée à un ransomware",meta:"Projet de groupe · ESMT · mars 2026",
@@ -261,16 +286,31 @@ did:["Analyser les besoins et concevoir la base de données MySQL (formations, i
 "Sécuriser l’application : requêtes préparées PDO contre les injections SQL, jetons CSRF sur les formulaires, échappement des sorties contre le XSS, validation des entrées, régénération de l’identifiant de session et délai après un échec de connexion.",
 "Rédiger le rapport technique et la documentation d’installation, puis enregistrer la vidéo de démonstration."],
 skills:["Développement web avec PHP et MySQL","Modélisation de bases de données","Sécurité applicative de base (injection SQL, CSRF, XSS, sessions)","Travail en binôme","Documentation technique"],
-res:"Une application complète et fonctionnelle, livrée avec son code, son rapport et sa vidéo. Limites identifiées : dans la version rendue, les mots de passe administrateur sont hachés en SHA-1 sans sel (à remplacer par password_hash) et la connexion à la base utilise le compte root sans mot de passe, acceptable seulement en laboratoire."}
+res:"Une application complète et fonctionnelle, livrée avec son code, son rapport et sa vidéo. Limites identifiées : dans la version rendue, les mots de passe administrateur sont hachés en SHA-1 sans sel (à remplacer par password_hash) et la connexion à la base utilise le compte root sans mot de passe, acceptable seulement en laboratoire."},
+
+{id:"forensic-android",title:"Analyse forensic d’un ransomware Android (« Bisounours Application »)",meta:"TD ESIEA · INF4306 OS mobile Android · novembre 2026",
+sum:"Reconstitution complète d’une attaque par ransomware sur un téléphone Android, puis récupération des images chiffrées du client.",
+tags:["apktool","openssl","android-ks-decryptor","attestation-cli","logcat","Linux"],
+ctx:"Un client a installé une application d’apparence inoffensive qui a chiffré toutes les images du téléphone. À partir de la partition userdata non chiffrée et des logs, il fallait comprendre l’attaque et récupérer les données.",
+did:["Monter l’image userdata.img en lecture seule (loop, ro) pour préserver la preuve, puis identifier le système de fichiers (ext4).",
+"Analyser les logs pour reconstituer la chronologie : lancement de l’application my.rogue.app, génération d’une clé et d’un vecteur d’initialisation de 16 octets dans l’AndroidKeyStore, permission de stockage accordée, puis chiffrement des trois images.",
+"Localiser les fichiers chiffrés (.enc), l’APK, l’espace de données de l’application et le vecteur d’initialisation, stocké en clair.",
+"Décoder l’APK avec apktool : permissions de lecture et d’écriture du stockage, et algorithme AES/CBC/PKCS7Padding repéré dans le code smali.",
+"Extraire la clé AES-256 du Keystore avec android-ks-decryptor, puis déchiffrer les trois images avec openssl.",
+"Analyser le certificat X.509 d’attestation de clé (openssl x509, attestation-cli) : environnement logiciel de type émulateur, Android 8.1.0, correctif de janvier 2018, défi fixe."],
+skills:["Forensic mobile et préservation de la preuve","Analyse de logs et reconstitution d’une chronologie","Rétro-ingénierie d’APK (apktool, smali)","Cryptographie appliquée (AES-CBC, vecteur d’initialisation, Keystore, certificats X.509)"],
+res:"Les trois images du client ont été récupérées et la chronologie de l’attaque a été reconstituée. Constats : le vecteur d’initialisation est stocké en clair et réutilisé pour les trois images, et le Keystore est logiciel, sans protection matérielle."}
 ];
+const IMGS={"ransomware": [{"src": "ransomware-01.jpg", "cap": "Architecture du laboratoire : une zone utilisateurs et une zone sécurité derrière le pare-feu OPNsense"}, {"src": "ransomware-02.jpg", "cap": "Événement MISP « WannaCry » avec les indicateurs de compromission"}, {"src": "ransomware-03.jpg", "cap": "Alertes Wazuh (règles 100200 et 100201) déclenchées pendant le chiffrement"}, {"src": "ransomware-04.jpg", "cap": "Note de rançon WannaCry sur la machine victime (simulation)"}, {"src": "ransomware-05.jpg", "cap": "Fichiers du partage chiffrés avec l’extension .WNCRY"}, {"src": "ransomware-06.jpg", "cap": "Règles de quarantaine appliquées sur OPNsense par l’appel d’API"}, {"src": "ransomware-07.jpg", "cap": "Ping en échec : la machine infectée est isolée"}, {"src": "ransomware-08.jpg", "cap": "Agent Wazuh de la machine isolée toujours actif"}], "audit-asr-bank": [{"src": "audit-asr-bank-01.jpg", "cap": "Couverture du rapport d’audit"}, {"src": "audit-asr-bank-02.jpg", "cap": "Audit physique : baie réseau inspectée sur site"}, {"src": "audit-asr-bank-03.jpg", "cap": "Chemins d’attaque dans Active Directory (BloodHound)"}, {"src": "audit-asr-bank-04.jpg", "cap": "Comptes privilégiés relevés dans Active Directory"}, {"src": "audit-asr-bank-05.jpg", "cap": "Contrôleurs de domaine du système audité"}, {"src": "audit-asr-bank-06.jpg", "cap": "Alerte d’un scan web : en-tête Content Security Policy absent"}, {"src": "audit-asr-bank-07.jpg", "cap": "Scan automatisé des services web : détection de technologies"}], "haute-disponibilite": [{"src": "haute-disponibilite-01.jpg", "cap": "Architecture initiale (phase 1) : deux points de défaillance uniques"}, {"src": "haute-disponibilite-02.jpg", "cap": "Architecture cible (phase 2) : HAProxy, IP virtuelle Keepalived, conteneurs Docker, MySQL Master-Slave"}, {"src": "haute-disponibilite-03.jpg", "cap": "Page d’erreur pendant la panne de l’architecture initiale"}, {"src": "haute-disponibilite-04.jpg", "cap": "Tableau de bord de supervision : état des serveurs, requêtes, sessions"}, {"src": "haute-disponibilite-05.jpg", "cap": "Tableau de bord de supervision pendant le test de charge"}, {"src": "haute-disponibilite-06.jpg", "cap": "Application de démonstration « Saff na »"}], "memoire-haute-disponibilite": [{"src": "memoire-haute-disponibilite-01.jpg", "cap": "Architecture cible : cluster Docker, Traefik, Keepalived et MySQL maître-réplique"}, {"src": "memoire-haute-disponibilite-02.jpg", "cap": "Architecture à IP virtuelle : deux serveurs applicatifs et base maître-réplique"}, {"src": "memoire-haute-disponibilite-03.jpg", "cap": "Tableau de bord Traefik : points d’entrée, routeurs et services"}, {"src": "memoire-haute-disponibilite-04.jpg", "cap": "Middleware Coraza WAF configuré dans Traefik"}, {"src": "memoire-haute-disponibilite-05.jpg", "cap": "Service de l’application avec ses serveurs répartis par Traefik"}, {"src": "memoire-haute-disponibilite-06.jpg", "cap": "Application de démonstration Hedgix : page de connexion"}], "catalogue-formations-php": [{"src": "catalogue-formations-php-01.jpg", "cap": "Page d’accueil : recherche de formations par mot-clé et par domaine"}, {"src": "catalogue-formations-php-02.jpg", "cap": "Liste des formations avec places disponibles"}, {"src": "catalogue-formations-php-03.jpg", "cap": "Formulaire d’ajout d’une formation (espace d’administration)"}, {"src": "catalogue-formations-php-04.jpg", "cap": "Tableau de bord administrateur"}, {"src": "catalogue-formations-php-05.jpg", "cap": "Modification d’une formation existante"}]};
+const gal=id=>{const a=IMGS[id];if(!a)return"";return'<h4>Preuves ('+a.length+')</h4><div class="gal">'+a.map((x,i)=>'<button type="button" data-lb="'+id+':'+i+'"><img loading="lazy" src="'+x.src+'" alt="'+x.cap.replace(/"/g,"&quot;")+'"><span>'+x.cap+'</span></button>').join("")+'</div>';};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const li=a=>a.map(x=>"<li>"+esc(x)+"</li>").join("");
 const list=document.getElementById("list");
-const CAT={ransomware:"soc","supervision-siem":"soc","audit-asr-bank":"gov","pssi-navisat":"gov","haute-disponibilite":"sys","vulnhub-n7":"pen","vulnhub-typhoon":"pen","vulnhub-recon":"pen","infra-windows-linux":"sys","reseau-cisco":"sys","vpn-windows-server":"sys","nfs-smb":"sys","memoire-haute-disponibilite":"sys","catalogue-formations-php":"sys"};
-function render(f){list.innerHTML=P.filter(p=>f==="all"||CAT[p.id]===f).map(p=>`<li><button type="button" data-id="${p.id}" aria-haspopup="dialog">
+const CAT={ransomware:"soc","supervision-siem":"soc","audit-asr-bank":"gov","pssi-navisat":"gov","haute-disponibilite":"sys","vulnhub-n7":"pen","vulnhub-typhoon":"pen","vulnhub-recon":"pen","infra-windows-linux":"sys","reseau-cisco":"sys","vpn-windows-server":"sys","nfs-smb":"sys","memoire-haute-disponibilite":"sys","catalogue-formations-php":"sys","forensic-android":"soc"};
+function render(f){list.innerHTML=P.filter(p=>f==="all"||CAT[p.id]===f).map(p=>`<li><button type="button" data-id="${p.id}" aria-haspopup="dialog" class="${IMGS[p.id]?'has-th':''}">
 <span class="p-top"><span class="p-title">${esc(p.title)}</span><span class="p-meta">${esc(p.meta)}</span></span>
 <span class="p-sum" style="display:block">${esc(p.sum)}</span>
-<ul class="chips">${li(p.tags)}</ul><span class="more">Voir le détail</span></button></li>`).join("");}
+<ul class="chips">${li(p.tags)}</ul><span class="more">Voir le détail${IMGS[p.id]?" · "+IMGS[p.id].length+" preuves":""}</span>${IMGS[p.id]?'<img class="thumb" loading="lazy" src="'+IMGS[p.id][0].src+'" alt="">':""}</button></li>`).join("");}
 const FL=[["all","Tous"],["soc","Détection et réponse"],["pen","Pentest"],["gov","Audit et gouvernance"],["sys","Systèmes, réseaux et web"]];
 const fb=document.getElementById("filters");
 fb.innerHTML=FL.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${t}</button>`).join("");
@@ -285,10 +325,13 @@ din.innerHTML=`<button class="x" type="button" aria-label="Fermer" id="cl">×</b
 <h4>Ce que j’ai réalisé</h4><ul>${li(p.did)}</ul>
 <h4>Compétences acquises</h4><ul>${li(p.skills)}</ul>
 <h4>Outils</h4><ul class="chips">${li(p.tags)}</ul>
-<h4>Résultat</h4><div class="d-res">${esc(p.res)}</div>`;
+<h4>Résultat</h4><div class="d-res">${esc(p.res)}</div>${gal(p.id)}`;
 document.getElementById("cl").onclick=()=>dlg.close();
-if(!dlg.open)dlg.showModal();din.scrollTop=0;
+if(!dlg.open)dlg.showModal();din.scrollTop=0;track('projet/'+id,p.title);
 if(push&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);}
+const lb=document.getElementById("lb");
+document.getElementById("lbx").onclick=()=>lb.close();lb.addEventListener("click",e=>{if(e.target===lb)lb.close();});
+din.addEventListener("click",e=>{const b=e.target.closest("[data-lb]");if(!b)return;const[id,i]=b.dataset.lb.split(":");const x=IMGS[id][+i];document.getElementById("lbi").src=x.src;document.getElementById("lbi").alt=x.cap;document.getElementById("lbc").textContent=x.cap;lb.showModal();});
 list.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b){last=b;openP(b.dataset.id,true);}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 dlg.addEventListener("close",()=>{history.replaceState(null,"","#projets");if(last)last.focus();});
